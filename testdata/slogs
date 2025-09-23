@@ -1,0 +1,7 @@
+1979/01/01 00:00:01 DEBUG No extra highlighting
+1979/01/01 00:00:01 INFO No extra highlighting
+1979/01/01 00:00:01 WARN No extra highlighting
+1979/01/01 00:00:01 ERROR No extra highlighting
+1979/01/01 00:00:01 DEBUG a=1
+1979/01/01 00:00:01 INFO b:2
+1979/01/01 00:00:01 WARN wobble c=3 d=4 wibble name=bob age:10 parp
