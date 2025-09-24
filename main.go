@@ -106,7 +106,7 @@ func levelColour(level string) string {
 	}
 }
 
-var headRe = regexp.MustCompile(`(?P<datetime>\d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d)\s+(?P<level>DEBUG|INFO|WARN|ERROR)(?P<tail>.*)$`)
+var headRe = regexp.MustCompile(`(?P<datetime>\d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d(?:\.\d+)?)\s+(?P<level>DEBUG|INFO|WARN|ERROR)?(?P<tail>.*)$`)
 var kvRe = regexp.MustCompile(`(?P<key>[A-Za-z_][A-Za-z0-9_]*)(?<op>[:=])(?<value>[A-Za-z0-9_]+)`)
 
 func slogs(line string) string {
@@ -120,7 +120,6 @@ func slogs(line string) string {
 	tail := m[headRe.SubexpIndex("tail")]
 
 	kvTmpl := fmt.Sprintf("%s$key%s%s$op%s%s$value%s", CYAN, RESET, RED, RESET, CYAN, RESET)
-	fmt.Println("TAIL", tail)
 	colTail := kvRe.ReplaceAllString(tail, kvTmpl)
 	return fmt.Sprintf("%s%s%s %s%s%s %s", MAGENTA, datetime, RESET, levelColour(level), level, RESET, colTail)
 }
